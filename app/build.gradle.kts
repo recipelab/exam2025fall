@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    id("kotlin-kapt")
 }
 
 android {
@@ -56,4 +57,14 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+    // network & serialization
+    val retrofit_version = "2.9.0"
+    implementation("com.squareup.retrofit2:converter-gson:$retrofit_version")
+    // Room for database
+    val room_version = "2.6.1"
+    implementation("androidx.room:room-ktx:$room_version")
+    kapt("androidx.room:room-compiler:$room_version")
+    // ViewModel and LiveData
+    val lifecycle_version = "2.4.1"
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version")
 }
