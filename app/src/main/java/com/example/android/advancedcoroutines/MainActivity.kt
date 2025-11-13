@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -15,8 +16,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,7 +41,7 @@ import com.example.android.advancedcoroutines.ui.theme.Exam2025fallTheme
 import com.example.android.advancedcoroutines.utils.Injector
 
 class MainActivity : ComponentActivity() {
-    @OptIn(ExperimentalGlideComposeApi::class)
+    @OptIn(ExperimentalGlideComposeApi::class, ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -49,13 +54,35 @@ class MainActivity : ComponentActivity() {
                 viewModel.plants.observe(this) {
                     plants = it
                 }
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    topBar = {
+                        TopAppBar(
+                            title = {
+                                Row (
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text("Advanced Couroutines on Android")
+                                }
+                            },
+                            colors = TopAppBarDefaults.topAppBarColors(
+                                containerColor = Color(0xFF48BA78),
+                                titleContentColor = Color(0xFF000000),
+                            ),
+                        )
+                    }
+                ) { innerPadding ->
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(2),
+                        modifier = Modifier
+                            .padding(innerPadding)
+                            .background(Color(0xFF48BA78))
                     ) {
                         items(plants) { plant ->
-                            Column (
-                                modifier = Modifier.padding(8.dp)
+                            Column(
+                                modifier = Modifier
+                                    .padding(8.dp)
+                                    .background(Color(0xFFFFFFFF))
                             ) {
                                 GlideImage(
                                     model = plant.imageUrl,
@@ -65,7 +92,8 @@ class MainActivity : ComponentActivity() {
                                         .aspectRatio(1f),
                                     contentScale = ContentScale.Crop
                                 )
-                                Text(plant.name,
+                                Text(
+                                    plant.name,
                                     modifier = Modifier.padding(8.dp).fillMaxWidth(),
                                     textAlign = TextAlign.Center
                                 )
