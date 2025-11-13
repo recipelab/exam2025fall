@@ -67,4 +67,5 @@ dependencies {
     // ViewModel and LiveData
     val lifecycle_version = "2.4.1"
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version")
 }
