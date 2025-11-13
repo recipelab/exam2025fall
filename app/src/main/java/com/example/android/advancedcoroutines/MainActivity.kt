@@ -8,7 +8,9 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -21,13 +23,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.room.util.TableInfo
+import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
+import com.bumptech.glide.integration.compose.GlideImage
 import com.example.android.advancedcoroutines.ui.theme.Exam2025fallTheme
 import com.example.android.advancedcoroutines.utils.Injector
 
 class MainActivity : ComponentActivity() {
+    @OptIn(ExperimentalGlideComposeApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -42,10 +51,25 @@ class MainActivity : ComponentActivity() {
                 }
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     LazyVerticalGrid(
-                        columns = GridCells.Fixed(2)
+                        columns = GridCells.Fixed(2),
                     ) {
-                        items(plants) {
-                            Text(it.name)
+                        items(plants) { plant ->
+                            Column (
+                                modifier = Modifier.padding(8.dp)
+                            ) {
+                                GlideImage(
+                                    model = plant.imageUrl,
+                                    contentDescription = plant.name,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .aspectRatio(1f),
+                                    contentScale = ContentScale.Crop
+                                )
+                                Text(plant.name,
+                                    modifier = Modifier.padding(8.dp).fillMaxWidth(),
+                                    textAlign = TextAlign.Center
+                                )
+                            }
                         }
                     }
                 }

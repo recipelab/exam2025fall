@@ -68,4 +68,9 @@ dependencies {
     val lifecycle_version = "2.4.1"
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version")
+    // Glide
+    val glide_version = "4.13.0"
+    val glide_compose_version = "1.0.0-beta01"
+    implementation("com.github.bumptech.glide:glide:$glide_version")
+    implementation("com.github.bumptech.glide:compose:$glide_compose_version")
 }
